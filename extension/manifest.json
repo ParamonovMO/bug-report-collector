@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Bug Report Collector",
-  "version": "1.0.0",
-  "description": "Собирает данные для баг-репорта одной кнопкой",
-  "permissions": ["activeTab", "scripting", "webRequest"],
-  "host_permissions": ["<all_urls>", "http://localhost/*"],
+  "version": "1.1.0",
+  "description": "Collects everything you need for a bug report in one click",
+  "permissions": ["activeTab", "tabs", "scripting", "webRequest", "storage"],
+  "host_permissions": ["<all_urls>"],
   "action": { "default_popup": "popup.html" },
   "background": { "service_worker": "background.js" },
   "content_scripts": [
@@ -12,12 +12,14 @@
       "matches": ["<all_urls>"],
       "js": ["content_main.js"],
       "run_at": "document_start",
-      "world": "MAIN"
+      "world": "MAIN",
+      "all_frames": false
     },
     {
       "matches": ["<all_urls>"],
       "js": ["content.js"],
-      "run_at": "document_start"
+      "run_at": "document_start",
+      "all_frames": false
     }
   ]
 }
